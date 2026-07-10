@@ -9,7 +9,6 @@ export const run = {
          return client.reply(m.chat, `🚩 Contoh: *${isPrefix + command} 6285860428901 | 5 | Test Spam*`, m)
       }
       
-      // PERBAIKAN: Regex untuk membersihkan nomor dari karakter selain angka
       let target = nomor.replace(/\D/g, '') 
       
       if (target.startsWith('0')) {
@@ -17,13 +16,12 @@ export const run = {
       }
       
       let targetJid = target + '@s.whatsapp.net'
-      let count = Math.min(parseInt(quantity), 30) // Maks 20 agar aman
+      let count = Math.min(parseInt(quantity), 30)
 
       try {
          await client.reply(m.chat, `🚀 Mengirim ${count} pesan ke ${target}...`, m)
 
          for (let i = 0; i < count; i++) {
-            // Jeda 1,5 detik per pesan (Lebih aman untuk STB & Anti-Ban)
             await new Promise(resolve => setTimeout(resolve, 500))
             
             await client.sendMessage(targetJid, { text: pesan })
